@@ -1,0 +1,297 @@
+/* ------------------------------------------------------------------
+   Journey map — Leaflet dark theme for the personal timeline map.
+   这些样式作用于 Leaflet 运行时生成的 DOM，因此保持为全局 CSS。
+------------------------------------------------------------------- */
+
+.journey-map.leaflet-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #0a0c15;
+  font-family: var(--font-sans, 'Manrope', system-ui, sans-serif);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 把高德的浅色标准瓦片调成与站点一致的深色 */
+.journey-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.6) brightness(0.9) contrast(1.08);
+}
+
+.journey-map .leaflet-tile {
+  image-rendering: auto;
+}
+
+/* 路线：从家乡到大学、从大学到工作地 */
+.journey-map .journey-route {
+  stroke-dasharray: 3 9;
+  animation: journey-flow 1.8s linear infinite;
+}
+
+@keyframes journey-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* 自定义编号图钉 */
+.journey-map .journey-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.journey-map .journey-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #070a05;
+  background: linear-gradient(135deg, #e3ffa8 0%, #c9f26d 55%, #9fe24c 100%);
+  border: 2px solid rgba(6, 7, 12, 0.85);
+  box-shadow:
+    0 0 0 4px rgba(201, 242, 109, 0.2),
+    0 10px 22px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease;
+  cursor: pointer;
+}
+
+.journey-map .journey-pin::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 242, 109, 0.45);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.journey-map .journey-pin-wrap:hover .journey-pin {
+  transform: scale(1.14);
+}
+
+.journey-map .journey-pin-wrap.is-active .journey-pin,
+.journey-map .journey-pin.is-active {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 5px rgba(201, 242, 109, 0.26),
+    0 0 28px rgba(201, 242, 109, 0.55),
+    0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.journey-map .journey-pin-wrap.is-active .journey-pin::before,
+.journey-map .journey-pin.is-active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 当前所在的一站：青蓝色 + 呼吸光环 */
+.journey-map .journey-pin--current {
+  background: linear-gradient(135deg, #c9f5ff 0%, #57d9ff 60%, #2fb6ea 100%);
+  box-shadow:
+    0 0 0 4px rgba(87, 217, 255, 0.22),
+    0 0 24px rgba(87, 217, 255, 0.4),
+    0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+.journey-map .journey-pin--current::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(87, 217, 255, 0.7);
+  animation: journey-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.journey-map .journey-pin-wrap.is-active .journey-pin--current {
+  box-shadow:
+    0 0 0 5px rgba(87, 217, 255, 0.3),
+    0 0 32px rgba(87, 217, 255, 0.65),
+    0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.journey-map .journey-pin--current::before {
+  border-color: rgba(87, 217, 255, 0.5);
+}
+
+@keyframes journey-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* 庄浪三所学校的聚合胶囊 */
+.journey-map .journey-cluster-wrap {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
+  border: 0;
+}
+
+.journey-map .journey-cluster {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  height: 46px;
+  padding: 0 16px 0 7px;
+  border-radius: 999px;
+  background: rgba(8, 10, 18, 0.88);
+  border: 1px solid rgba(201, 242, 109, 0.52);
+  box-shadow:
+    0 0 0 4px rgba(201, 242, 109, 0.12),
+    0 14px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.journey-map .journey-cluster:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow:
+    0 0 0 5px rgba(201, 242, 109, 0.18),
+    0 0 26px rgba(201, 242, 109, 0.35),
+    0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.journey-map .journey-cluster-dot {
+  display: inline-grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #070a05;
+  background: linear-gradient(135deg, #e3ffa8 0%, #c9f26d 60%, #9fe24c 100%);
+}
+
+.journey-map .journey-cluster-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.15;
+}
+
+.journey-map .journey-cluster-name {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f4f1e9;
+}
+
+.journey-map .journey-cluster-sub {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #a9adbd;
+}
+
+/* 缩放控件 */
+.journey-map .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+  margin: 0 16px 16px 0 !important;
+}
+
+.journey-map .leaflet-control-zoom a {
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 36px !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: var(--text, #f4f1e9) !important;
+  background: rgba(9, 11, 19, 0.86) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  backdrop-filter: blur(12px);
+  transition: background-color 0.25s ease !important;
+}
+
+.journey-map .leaflet-control-zoom a:last-child {
+  border-bottom: 0 !important;
+}
+
+.journey-map .leaflet-control-zoom a:hover {
+  background: rgba(28, 33, 48, 0.95) !important;
+  color: var(--lime, #c9f26d) !important;
+}
+
+.journey-map .leaflet-control-zoom a.leaflet-disabled {
+  color: rgba(244, 241, 233, 0.3) !important;
+  background: rgba(9, 11, 19, 0.7) !important;
+}
+
+.journey-map .leaflet-control-attribution {
+  display: none !important;
+}
+
+/* 深色底图上的文字描边，避免标签被滤镜冲淡 */
+.journey-map .leaflet-tile-pane {
+  opacity: 0.96;
+}
+
+@media (max-width: 680px) {
+  /* 触屏用双指缩放即可，隐藏 +/− 按钮，把地图右下角留给图钉 */
+  .journey-map .leaflet-control-zoom {
+    display: none !important;
+  }
+
+  /* 小屏上把庄浪聚合胶囊收窄，避免盖住兰州的图钉 */
+  .journey-map .journey-cluster {
+    height: 40px;
+    gap: 7px;
+    padding: 0 12px 0 6px;
+  }
+
+  .journey-map .journey-cluster-sub {
+    display: none;
+  }
+
+  .journey-map .journey-cluster-dot {
+    height: 28px;
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-map .journey-route,
+  .journey-map .journey-pin--current::after {
+    animation: none !important;
+  }
+
+  .journey-map .journey-pin,
+  .journey-map .journey-pin::before {
+    transition: none !important;
+  }
+}

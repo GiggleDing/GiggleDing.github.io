@@ -1,0 +1,199 @@
+---
+import { getPublishedPosts, formatDate } from '../utils/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 2);
+---
+
+{posts.length > 0 && (
+  <section class="section latest" id="writing">
+    <div class="glow latest-glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="latest-head">
+        <div data-reveal>
+          <p class="latest-kicker">LATEST NOTES · 最近在写</p>
+          <h2 class="section-title latest-title">
+            最近写下的<em>文字</em>。
+          </h2>
+        </div>
+        <a class="latest-all" href="/blog/" data-reveal style="--delay:120ms">
+          查看全部文章
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="latest-grid">
+        {posts.map((post, i) => (
+          <article class="latest-card glass" data-reveal style={`--delay:${i * 110}ms`}>
+            <a class="latest-link" href={`/blog/${post.id}/`}>
+              <div class="latest-meta">
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                {post.data.tags.length > 0 && <span>/ {post.data.tags[0]}</span>}
+              </div>
+              <h3 class="latest-card-title">{post.data.title}</h3>
+              {post.data.description && <p class="latest-desc">{post.data.description}</p>}
+              <span class="latest-read">
+                阅读全文
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10m-4.2-4.2L13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .latest {
+    overflow: clip;
+    padding-top: 0;
+  }
+
+  .latest-glow {
+    width: 520px;
+    height: 520px;
+    top: 10%;
+    right: -16%;
+    background: rgba(201, 242, 109, 0.12);
+  }
+
+  .latest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px 32px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+
+  .latest-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--lime);
+  }
+
+  .latest-title {
+    margin-top: 14px;
+    font-size: clamp(33px, 4.6vw, 58px);
+  }
+
+  .latest-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-soft);
+    border-bottom: 1px solid var(--line-strong);
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      gap 0.3s ease;
+  }
+
+  .latest-all svg {
+    width: 14px;
+    height: 14px;
+    color: var(--lime);
+  }
+
+  .latest-all:hover {
+    gap: 11px;
+    color: var(--text);
+    border-color: var(--lime);
+  }
+
+  .latest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .latest-card {
+    border-radius: var(--radius-md);
+    transition:
+      transform 0.45s var(--ease-out),
+      border-color 0.45s ease;
+  }
+
+  .latest-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--line-strong);
+  }
+
+  .latest-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 28px 30px 26px;
+  }
+
+  .latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .latest-card-title {
+    margin-top: 14px;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: var(--text);
+    transition: color 0.3s ease;
+  }
+
+  .latest-card:hover .latest-card-title {
+    color: var(--lime-soft);
+  }
+
+  .latest-desc {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: var(--text-soft);
+  }
+
+  .latest-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 22px;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--lime);
+  }
+
+  .latest-read svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .latest-card:hover .latest-read svg {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 760px) {
+    .latest-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .latest-link {
+      padding: 24px 22px;
+    }
+  }
+</style>
