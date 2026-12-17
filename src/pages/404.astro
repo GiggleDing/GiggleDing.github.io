@@ -1,104 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 ---
 
-<BaseLayout title="404 · 页面走丢了 | Giggle Ding" description="这一页似乎不在地图上。">
-  <Header />
+<BaseLayout title={`页面走丢了 — ${site.name}`} description="你访问的页面不存在。">
   <main class="not-found">
-    <div class="glow nf-glow" aria-hidden="true"></div>
-    <div class="container nf-inner">
-      <span class="nf-code" aria-hidden="true">404</span>
-      <p class="nf-kicker">LOST IN SPACE · 404</p>
-      <h1 class="nf-title">哎呀，这一页<em>走丢了</em>。</h1>
-      <p class="nf-desc">你访问的页面可能被移动、删除，或者从来没有存在过。没关系，回到首页重新出发吧。</p>
-      <div class="nf-actions">
-        <a class="btn btn--light btn--lg" href="/">回到首页</a>
-        <a class="btn btn--ghost btn--lg" href="#" onclick="history.back(); return false;">返回上一页</a>
-      </div>
-    </div>
+    <div class="not-found-glow" aria-hidden="true"></div>
+    <span class="not-found-code" aria-hidden="true">404</span>
+    <p class="eyebrow">PAGE NOT FOUND</p>
+    <h1>这一页，<em>暂时走丢了</em>。</h1>
+    <p class="not-found-desc">也许它被搬走了，或者还在路上。不如先回首页坐坐。</p>
+    <a class="btn btn--light" href="/">
+      返回首页
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 3v10M3.8 8.8 8 13l4.2-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
   </main>
-  <Footer />
 </BaseLayout>
 
 <style>
   .not-found {
     position: relative;
-    min-height: calc(100svh - var(--header-h));
-    display: grid;
-    place-items: center;
-    padding: 80px 0;
-    overflow: clip;
-  }
-
-  .nf-glow {
-    width: 600px;
-    height: 600px;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(138, 108, 255, 0.3);
-  }
-
-  .nf-inner {
-    position: relative;
-    z-index: 1;
-    text-align: center;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+    overflow: hidden;
   }
 
-  .nf-code {
+  .not-found-glow {
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(138, 108, 255, 0.32), transparent 66%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .not-found-code {
+    position: absolute;
     font-family: var(--font-serif);
-    font-size: clamp(120px, 26vw, 300px);
-    line-height: 0.8;
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
+    font-size: clamp(220px, 42vw, 520px);
+    line-height: 1;
     color: transparent;
-    opacity: 0.9;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+    user-select: none;
+    pointer-events: none;
   }
 
-  .nf-kicker {
-    margin-top: 26px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.22em;
+  .not-found .eyebrow {
+    position: relative;
+    z-index: 1;
+  }
+
+  .not-found h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found h1 em {
+    font-style: italic;
     color: var(--lime);
   }
 
-  .nf-title {
-    margin-top: 16px;
-    font-size: clamp(30px, 4.6vw, 54px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.25;
-  }
-
-  .nf-title em {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .nf-desc {
-    max-width: 480px;
+  .not-found-desc {
+    position: relative;
+    z-index: 1;
     margin-top: 18px;
-    font-size: 16px;
-    line-height: 1.9;
     color: var(--text-soft);
+    font-size: 16px;
   }
 
-  .nf-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+  .not-found .btn {
+    position: relative;
+    z-index: 1;
     margin-top: 34px;
   }
 </style>
