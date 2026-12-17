@@ -1,17 +1,22 @@
 ---
 import { nav, site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/' || pathname === '/index.html';
+const brandHref = isHome ? '#top' : '/';
+const linkHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
 ---
 
 <header class="site-header" id="site-header">
   <div class="header-inner container">
-    <a class="brand" href="#top" aria-label={`${site.name} 首页`}>
+    <a class="brand" href={brandHref} aria-label={`${site.name} 首页`}>
       <span class="brand-mark" aria-hidden="true">G</span>
       <span class="brand-text">Giggle<span class="brand-dot">.</span></span>
     </a>
 
     <nav class="desktop-nav" aria-label="主导航">
       {nav.map((item) => (
-        <a href={item.href} data-nav-link={item.id}>{item.label}</a>
+        <a href={linkHref(item.href)} data-nav-link={item.id}>{item.label}</a>
       ))}
     </nav>
 
@@ -32,7 +37,7 @@ import { nav, site } from '../data/site';
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="移动端导航">
       {nav.map((item, i) => (
-        <a href={item.href} data-nav-link={item.id} style={`--i:${i}`}>
+        <a href={linkHref(item.href)} data-nav-link={item.id} style={`--i:${i}`}>
           <span class="mobile-index">0{i + 1}</span>
           <span>{item.label}</span>
         </a>
@@ -83,6 +88,11 @@ import { nav, site } from '../data/site';
 
   // Highlight active section in nav
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const isBlogPage = /^\/blog(\/|$)/.test(window.location.pathname);
+  if (isBlogPage) {
+    // 在文章列表 / 文章详情页，直接高亮「文章」
+    links.forEach((l) => l.classList.toggle('is-active', l.dataset.navLink === 'blog'));
+  }
   const sections = links
     .map((l) => document.getElementById(l.dataset.navLink ?? ''))
     .filter((s): s is HTMLElement => Boolean(s));

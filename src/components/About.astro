@@ -3,9 +3,9 @@ import { site } from '../data/site';
 
 const facts = [
   { label: 'NAME', value: 'Giggle Ding' },
-  { label: 'GITHUB', value: '@GiggleDing' },
-  { label: 'SINCE', value: '2021' },
-  { label: 'STATUS', value: '持续更新中', accent: true },
+  { label: 'FROM', value: '甘肃 · 庄浪' },
+  { label: 'EDUCATION', value: '武汉大学' },
+  { label: 'NOW', value: '中国联通甘肃省分公司', accent: true },
 ];
 ---
 
@@ -41,6 +41,9 @@ const facts = [
           <p>
             对我来说，网站不只是一张名片，更是一块可以不断生长的数字领地。所以有了这个地方——它不急着把我说成某一种人，而是诚实地记录：
             <strong>我喜欢什么、在意什么、正在成为谁。</strong>
+          </p>
+          <p>
+            我来自甘肃庄浪，在那里读完小学、初中和高中；2019 年南下江城，在武汉大学度过四年大学时光；2024 年 8 月起，在中国联通甘肃省分公司工作。
           </p>
           <p>
             我喜欢把脑海里的想法一点点变成看得见的东西：从一个页面、一行文字，到一件完整的作品。现在的我，仍在学习，也仍在路上。
@@ -156,7 +159,7 @@ const facts = [
     border-radius: 18px;
     transition:
       transform 0.4s var(--ease-out),
-      border-color 0.4s ease,
+      border-color 0.4s ease;
       background-color 0.4s ease;
   }
 
@@ -174,12 +177,18 @@ const facts = [
 
   .fact-value {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     font-size: 16.5px;
     font-weight: 650;
+    line-height: 1.45;
     letter-spacing: -0.01em;
     color: var(--text);
+  }
+
+  .fact-dot {
+    flex: none;
+    margin-top: 8px;
   }
 
   .fact-value--accent {
