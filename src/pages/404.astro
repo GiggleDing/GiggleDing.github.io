@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="404 · 页面走丢了 | Giggle Ding" description="这一页似乎不在地图上。">
+  <Header />
+  <main class="not-found">
+    <div class="glow nf-glow" aria-hidden="true"></div>
+    <div class="container nf-inner">
+      <span class="nf-code" aria-hidden="true">404</span>
+      <p class="nf-kicker">LOST IN SPACE · 404</p>
+      <h1 class="nf-title">哎呀，这一页<em>走丢了</em>。</h1>
+      <p class="nf-desc">你访问的页面可能被移动、删除，或者从来没有存在过。没关系，回到首页重新出发吧。</p>
+      <div class="nf-actions">
+        <a class="btn btn--light btn--lg" href="/">回到首页</a>
+        <a class="btn btn--ghost btn--lg" href="#" onclick="history.back(); return false;">返回上一页</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    place-items: center;
+    padding: 80px 0;
+    overflow: clip;
+  }
+
+  .nf-glow {
+    width: 600px;
+    height: 600px;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(138, 108, 255, 0.3);
+  }
+
+  .nf-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nf-code {
+    font-family: var(--font-serif);
+    font-size: clamp(120px, 26vw, 300px);
+    line-height: 0.8;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.9;
+  }
+
+  .nf-kicker {
+    margin-top: 26px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    color: var(--lime);
+  }
+
+  .nf-title {
+    margin-top: 16px;
+    font-size: clamp(30px, 4.6vw, 54px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  .nf-title em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nf-desc {
+    max-width: 480px;
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-soft);
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 34px;
+  }
+</style>
