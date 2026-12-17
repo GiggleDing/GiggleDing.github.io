@@ -1,0 +1,58 @@
+name: Build & Publish Site
+
+# 每次更新源码（例如站内编辑文章、在 GitHub 网页改 Markdown 后提交）时：
+# 1. 安装依赖并执行 Astro 构建；
+# 2. 把 dist/ 的静态产物同步到仓库根目录（GitHub Pages 从这里发布）；
+# 3. 由 github-actions[bot] 提交回 main。带 [skip ci]，不会循环触发。
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      # 构建产物本身的变更不再触发构建（避免机器人提交 → 再次构建的循环）
+      - 'index.html'
+      - '404.html'
+      - '_astro/**'
+      - 'blog/**'
+      - 'favicon.svg'
+      - 'CNAME'
+      - '.nojekyll'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build site (Astro + publish to repository root)
+        run: npm run build
+
+      - name: Commit built output to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "chore(site): rebuild static output [skip ci]"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

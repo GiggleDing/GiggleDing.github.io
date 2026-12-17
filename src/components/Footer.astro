@@ -1,11 +1,15 @@
 ---
 import { nav, site } from '../data/site';
+
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const brandHref = isHome ? '#top' : '/';
+const linkHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="#top" aria-label={`${site.name} 首页`}>
+      <a class="brand" href={brandHref} aria-label={`${site.name} 首页`}>
         <span class="brand-mark" aria-hidden="true">G</span>
         <span class="brand-text">Giggle<span class="brand-dot">.</span></span>
       </a>
@@ -13,7 +17,7 @@ import { nav, site } from '../data/site';
     </div>
 
     <nav class="footer-nav" aria-label="页脚导航">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {nav.map((item) => <a href={linkHref(item.href)}>{item.label}</a>)}
     </nav>
 
     <div class="footer-meta">

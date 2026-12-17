@@ -9,8 +9,8 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-// Clean previously generated asset folder(s) at the repository root
-for (const dir of ['_astro']) {
+// Clean previously generated folders at the repository root
+for (const dir of ['_astro', 'blog']) {
   const target = join(root, dir);
   if (existsSync(target)) rmSync(target, { recursive: true, force: true });
 }

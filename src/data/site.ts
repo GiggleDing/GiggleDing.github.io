@@ -18,6 +18,7 @@ export const nav = [
   { label: '关于', href: '#about', id: 'about' },
   { label: '在意', href: '#values', id: 'values' },
   { label: '作品', href: '#work', id: 'work' },
+  { label: '文章', href: '/blog/', id: 'blog' },
   { label: '轨迹', href: '#journey', id: 'journey' },
   { label: '联系', href: '#contact', id: 'contact' },
 ];
