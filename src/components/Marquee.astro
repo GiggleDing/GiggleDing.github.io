@@ -1,0 +1,23 @@
+---
+const items = [
+  'STAY CURIOUS',
+  'CRAFT WITH CARE',
+  'KEEP GROWING',
+  'HELLO WORLD',
+  'ALWAYS BUILDING',
+  'LESS NOISE, MORE SOUL',
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {[...items, ...items].map((item) => (
+      <span class="marquee__item">{item}</span>
+    ))}
+  </div>
+  <div class="marquee__track">
+    {[...items, ...items].map((item) => (
+      <span class="marquee__item">{item}</span>
+    ))}
+  </div>
+</div>
