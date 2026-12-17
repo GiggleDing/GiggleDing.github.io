@@ -1,0 +1,272 @@
+---
+import { site } from '../data/site';
+
+const facts = [
+  { label: 'NAME', value: 'Giggle Ding' },
+  { label: 'GITHUB', value: '@GiggleDing' },
+  { label: 'SINCE', value: '2021' },
+  { label: 'STATUS', value: '持续更新中', accent: true },
+];
+---
+
+<section class="section about" id="about">
+  <div class="glow about-glow" aria-hidden="true"></div>
+  <div class="about-watermark" aria-hidden="true">01</div>
+
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="num">01</span>
+      <span>ABOUT ME</span>
+      <span class="line"></span>
+      <span>关于我</span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-intro" data-reveal>
+        <h2 class="section-title">
+          你好，我是<br />
+          <em>Giggle Ding</em>。
+        </h2>
+        <p class="about-quote">
+          “保持好奇，慢慢生长；<br />
+          认真生活，也认真创造。”
+        </p>
+      </div>
+
+      <div class="about-body">
+        <div class="about-copy" data-reveal style="--delay:120ms">
+          <p class="about-lead">
+            我在 2021 年加入 GitHub，从那时起，这里便成了我记录学习、思考与创造的一个角落。
+          </p>
+          <p>
+            对我来说，网站不只是一张名片，更是一块可以不断生长的数字领地。所以有了这个地方——它不急着把我说成某一种人，而是诚实地记录：
+            <strong>我喜欢什么、在意什么、正在成为谁。</strong>
+          </p>
+          <p>
+            我喜欢把脑海里的想法一点点变成看得见的东西：从一个页面、一行文字，到一件完整的作品。现在的我，仍在学习，也仍在路上。
+          </p>
+        </div>
+
+        <div class="facts" data-reveal style="--delay:220ms">
+          {facts.map((fact) => (
+            <div class="fact glass">
+              <span class="fact-label">{fact.label}</span>
+              <span class:list={['fact-value', { 'fact-value--accent': fact.accent }]}>
+                {fact.accent && <span class="fact-dot" aria-hidden="true"></span>}
+                {fact.value}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <a class="about-link" href={site.github} target="_blank" rel="noopener noreferrer" data-reveal style="--delay:300ms">
+          <span class="about-link-label">在 GitHub 找到我</span>
+          <span class="about-link-value">github.com/GiggleDing</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    overflow: clip;
+  }
+
+  .about-glow {
+    width: 520px;
+    height: 520px;
+    top: 10%;
+    left: -22%;
+    background: rgba(87, 217, 255, 0.17);
+  }
+
+  .about-watermark {
+    position: absolute;
+    top: 12%;
+    right: 2%;
+    z-index: -1;
+    font-family: var(--font-serif);
+    font-size: clamp(180px, 28vw, 420px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 7vw, 104px);
+    align-items: start;
+  }
+
+  .about-intro {
+    position: sticky;
+    top: calc(var(--header-h) + 44px);
+  }
+
+  .about-quote {
+    margin-top: 34px;
+    padding-left: 20px;
+    border-left: 2px solid rgba(201, 242, 109, 0.55);
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .about-lead {
+    font-size: clamp(18px, 1.7vw, 21px);
+    font-weight: 600;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .about-copy p + p {
+    margin-top: 20px;
+  }
+
+  .about-copy p:not(.about-lead) {
+    font-size: 16.5px;
+    line-height: 1.95;
+    color: var(--text-soft);
+  }
+
+  .about-copy strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 40px;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    transition:
+      transform 0.4s var(--ease-out),
+      border-color 0.4s ease,
+      background-color 0.4s ease;
+  }
+
+  .fact:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+  }
+
+  .fact-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+  }
+
+  .fact-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .fact-value--accent {
+    color: var(--lime-soft);
+  }
+
+  .fact-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lime);
+    animation: pulse-dot 2.4s ease-out infinite;
+  }
+
+  .about-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px dashed var(--line-strong);
+    transition:
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      transform 0.35s var(--ease-out);
+  }
+
+  .about-link:hover {
+    transform: translateX(4px);
+    border-color: rgba(201, 242, 109, 0.5);
+    background: rgba(201, 242, 109, 0.045);
+  }
+
+  .about-link-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .about-link-value {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .about-link svg {
+    width: 16px;
+    height: 16px;
+    color: var(--lime);
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .about-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .about-intro {
+      position: static;
+    }
+
+    .about-quote {
+      margin-top: 24px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+
+    .about-link {
+      grid-template-columns: 1fr auto;
+    }
+
+    .about-link-label {
+      display: none;
+    }
+  }
+</style>

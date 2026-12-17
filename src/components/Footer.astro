@@ -1,0 +1,120 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label={`${site.name} 首页`}>
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-text">Giggle<span class="brand-dot">.</span></span>
+      </a>
+      <p>用好奇心和一点点代码，慢慢搭建。</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="页脚导航">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="footer-meta">
+      <span>© 2026 Giggle Ding</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Built with Astro</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 36px 0 44px;
+    border-top: 1px solid var(--line);
+    background: rgba(4, 5, 10, 0.5);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 26px 32px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 20px;
+    color: #0a0e05;
+    background: linear-gradient(135deg, var(--lime-soft), var(--lime) 55%, var(--cyan));
+  }
+
+  .brand-dot {
+    color: var(--lime);
+  }
+
+  .footer-brand p {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: flex-end;
+    padding-top: 6px;
+  }
+
+  .footer-nav a {
+    font-size: 13.5px;
+    color: var(--muted);
+    transition: color 0.3s ease;
+  }
+
+  .footer-nav a:hover {
+    color: var(--lime);
+  }
+
+  .footer-meta {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+  }
+
+  .footer-sep {
+    opacity: 0.5;
+  }
+
+  @media (max-width: 640px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-nav {
+      justify-content: flex-start;
+    }
+  }
+</style>
