@@ -1,0 +1,254 @@
+---
+import { values } from '../data/site';
+---
+
+<section class="section values" id="values">
+  <div class="glow values-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="num">02</span>
+      <span>WHAT I CARE ABOUT</span>
+      <span class="line"></span>
+      <span>我在意的事</span>
+    </div>
+
+    <div class="values-head">
+      <h2 class="section-title" data-reveal>
+        比结果更重要的，<br />
+        是<em>认真对待</em>的过程。
+      </h2>
+      <p class="values-sub" data-reveal style="--delay:120ms">
+        三个关键词，提醒我如何观察、如何做事、如何与自己相处。
+      </p>
+    </div>
+
+    <div class="values-grid">
+      {values.map((item, i) => (
+        <article class="value-card glass" data-reveal style={`--delay:${i * 110}ms`}>
+          <div class="value-top">
+            <span class="value-icon" aria-hidden="true">
+              {item.icon === 'spark' && (
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              )}
+              {item.icon === 'diamond' && (
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6.2 4h11.6l3.2 5.2L12 20.5 3 9.2 6.2 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M3.5 9.2h17M9 4l-1 5.2L12 20M15 4l1 5.2L12 20" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" opacity=".65" />
+                </svg>
+              )}
+              {item.icon === 'sprout' && (
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21v-8.5M12 12.5c0-3.4-2.4-5.8-6.5-6 .2 3.9 2.5 6.2 6.5 6ZM12 10.5c0-2.8 2.1-5 5.8-5.4-.2 3.4-2.3 5.6-5.8 5.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8.5 21h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              )}
+            </span>
+            <span class="value-num">{item.num}</span>
+          </div>
+
+          <div class="value-content">
+            <h3 class="value-title">{item.title}</h3>
+            <p class="value-en">{item.en}</p>
+            <p class="value-desc">{item.desc}</p>
+          </div>
+
+          <div class="value-foot" aria-hidden="true">
+            <span class="value-line"></span>
+            <span class="value-arrow">↗</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .values {
+    overflow: clip;
+  }
+
+  .values-glow {
+    width: 560px;
+    height: 560px;
+    top: 20%;
+    right: -18%;
+    background: rgba(138, 108, 255, 0.22);
+  }
+
+  .values-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 32px;
+    margin-bottom: clamp(36px, 5vw, 60px);
+  }
+
+  .values-sub {
+    max-width: 340px;
+    padding-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+    justify-self: end;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .value-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
+    padding: 28px 28px 24px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition:
+      transform 0.5s var(--ease-out),
+      border-color 0.5s ease,
+      background-color 0.5s ease;
+  }
+
+  .value-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(380px circle at 50% 0%, rgba(201, 242, 109, 0.12), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .value-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .value-card:hover::before {
+    opacity: 1;
+  }
+
+  .value-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 42px;
+  }
+
+  .value-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    color: var(--lime);
+    border: 1px solid rgba(201, 242, 109, 0.26);
+    background: linear-gradient(145deg, rgba(201, 242, 109, 0.14), rgba(87, 217, 255, 0.06));
+    transition: transform 0.5s var(--ease-spring), color 0.4s ease;
+  }
+
+  .value-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .value-card:hover .value-icon {
+    transform: rotate(-6deg) scale(1.08);
+  }
+
+  .value-num {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  .value-title {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .value-en {
+    margin-top: 4px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--lime);
+  }
+
+  .value-desc {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-soft);
+  }
+
+  .value-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  .value-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), transparent);
+  }
+
+  .value-arrow {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease,
+      background-color 0.35s ease,
+      transform 0.35s var(--ease-out);
+  }
+
+  .value-card:hover .value-arrow {
+    transform: translate(2px, -2px);
+    color: #0a0e05;
+    border-color: transparent;
+    background: var(--lime);
+  }
+
+  @media (max-width: 980px) {
+    .values-head {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .values-sub {
+      justify-self: start;
+      padding-bottom: 0;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .value-card {
+      min-height: 0;
+    }
+
+    .value-top {
+      margin-bottom: 28px;
+    }
+  }
+</style>
